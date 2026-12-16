@@ -1,0 +1,24 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example
+.DS_Store
+*.pem
+npm-debug.log*
+output/
+.genkit/
+
+.pnpm-store/
+
+# Personal PDFs saved by the local uploader
+/public/pdf/upload-????????-????-????-????-????????????-*.pdf

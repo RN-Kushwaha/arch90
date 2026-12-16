@@ -1,0 +1,31 @@
+#studyProgress::before { mask-image: url(images/toolbarButton-bookmark.svg); }
+#readingDialog, #readerError {
+  font: 14px/1.45 system-ui, sans-serif;
+  color: var(--main-color, CanvasText);
+  background: var(--dialog-bg-color, Canvas);
+  border: 1px solid var(--doorhanger-border-color, GrayText);
+  border-radius: 8px;
+  box-shadow: 0 8px 30px #0003;
+  padding: 18px;
+}
+#readerError { position: fixed; inset: 4rem 1rem auto; margin: auto; width: fit-content; z-index: 10; }
+#readingDialog { margin: auto; width: min(24rem, calc(100vw - 4rem)); }
+#readingDialog::backdrop { background: #0005; }
+#readingDialog h2 { margin: 0; font-size: 18px; }
+#readingDialog h3 { font-size: 14px; margin: 1rem 0 .4rem; }
+#readingDialog p { margin: .5rem 0; }
+#readingDialog button, #readingDialog input { font: inherit; padding: .3rem .55rem; }
+.readingHeading, #addMark, #marks li { display: flex; align-items: center; gap: .5rem; justify-content: space-between; }
+#markLabel { flex: 1; width: 0; }
+#marks { list-style: none; padding: 0; max-height: 35vh; overflow: auto; }
+#marks li { margin: .4rem 0; }
+#readingStatus:empty { display: none; }
+@media print { #readingDialog, #readerError { display: none; } }
+@media (max-width: 760px) {
+  #readingDialog { box-sizing: border-box; width: calc(100% - 1rem); max-height: 82dvh; overflow: auto; padding: 12px; }
+  #readingDialog :is(button,input) { min-height: 44px; box-sizing: border-box; }
+  #markLabel { font-size: 16px; min-width: 0; }
+}
+#readingMeter { width:100%; height:.45rem; accent-color:#6249c8; display:block; margin-block:.4rem 1rem; }
+#readingDialog button { border-radius:.45rem; }
+#readingDialog #savePosition { color:white; background:#5840b7; border:1px solid #5840b7; padding-inline:.85rem; }

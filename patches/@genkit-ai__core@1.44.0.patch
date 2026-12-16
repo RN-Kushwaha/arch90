@@ -1,0 +1,404 @@
+diff --git a/lib/action-2eSGxHx0.d.ts b/lib/action-2eSGxHx0.d.ts
+index 7cc0ae22a77bddb849199505d4c52adc33667aa9..d23552e0dbbc0e9a483653566529bb3c8f3a9587 100644
+--- a/lib/action-2eSGxHx0.d.ts
++++ b/lib/action-2eSGxHx0.d.ts
+@@ -1,6 +1,6 @@
+ import { JSONSchema7 } from 'json-schema';
+-import * as z from 'zod';
+-import { z as z$1 } from 'zod';
++import * as z from 'zod/v3';
++import { z as z$1 } from 'zod/v3';
+ import { ActionContext } from './context.js';
+ import { StatusName } from './statusTypes.js';
+ import { Dotprompt } from 'dotprompt';
+diff --git a/lib/action-CHkuOozU.d.mts b/lib/action-CHkuOozU.d.mts
+index 8f4487e52f4b3730e283636261d2d9c0bbb293bf..3a2cfff0ae060dbd797f29abd5110d57a745c54d 100644
+--- a/lib/action-CHkuOozU.d.mts
++++ b/lib/action-CHkuOozU.d.mts
+@@ -1,6 +1,6 @@
+ import { JSONSchema7 } from 'json-schema';
+-import * as z from 'zod';
+-import { z as z$1 } from 'zod';
++import * as z from 'zod/v3';
++import { z as z$1 } from 'zod/v3';
+ import { ActionContext } from './context.mjs';
+ import { StatusName } from './statusTypes.mjs';
+ import { Dotprompt } from 'dotprompt';
+diff --git a/lib/action.js b/lib/action.js
+index 2920c73cb546bc0a87cc66e032098bb6e82e5e38..615ec97069ef1f976ac95eb3e0838e7970177945 100644
+--- a/lib/action.js
++++ b/lib/action.js
+@@ -49,7 +49,7 @@ __export(action_exports, {
+   statusNameToCode: () => import_statusTypes.statusNameToCode
+ });
+ module.exports = __toCommonJS(action_exports);
+-var z = __toESM(require("zod"));
++var z = __toESM(require("zod/v3"));
+ var import_async_context = require("./async-context.js");
+ var import_async = require("./async.js");
+ var import_context = require("./context.js");
+diff --git a/lib/action.mjs b/lib/action.mjs
+index cb76082a2ee60142b1b159ab7a263dd121f40114..09e4adebb0e2ae93c8dc03ad5761ec8d62bc85fd 100644
+--- a/lib/action.mjs
++++ b/lib/action.mjs
+@@ -1,4 +1,4 @@
+-import * as z from "zod";
++import * as z from "zod/v3";
+ import { getAsyncContext } from "./async-context.mjs";
+ import { Channel, lazy } from "./async.mjs";
+ import { getContext, runWithContext } from "./context.mjs";
+diff --git a/lib/background-action.js b/lib/background-action.js
+index 223b9203707edc99abde068342c878e5fd92e5d6..f965bb1e672b5cd6ccb96397711571f40dcf900e 100644
+--- a/lib/background-action.js
++++ b/lib/background-action.js
+@@ -36,7 +36,7 @@ __export(background_action_exports, {
+   registerBackgroundAction: () => registerBackgroundAction
+ });
+ module.exports = __toCommonJS(background_action_exports);
+-var z = __toESM(require("zod"));
++var z = __toESM(require("zod/v3"));
+ var import_action = require("./action.js");
+ var import_error = require("./error.js");
+ var import_schema = require("./schema.js");
+diff --git a/lib/background-action.mjs b/lib/background-action.mjs
+index 8069255a29dc5b39ad190bb1fd7139365623bcc0..bb89847925b49b64efd58153f7f738737c0c8ff5 100644
+--- a/lib/background-action.mjs
++++ b/lib/background-action.mjs
+@@ -1,4 +1,4 @@
+-import * as z from "zod";
++import * as z from "zod/v3";
+ import { action } from "./action.mjs";
+ import { GenkitError } from "./error.mjs";
+ import { toJsonSchema } from "./schema.mjs";
+diff --git a/lib/dynamic-action-provider.d.mts b/lib/dynamic-action-provider.d.mts
+index 3cf27fa0f661aa68931420bfc0bd8e714fa64bdf..e02eb887f8da47ae8d96ee7072c83b62fa05198b 100644
+--- a/lib/dynamic-action-provider.d.mts
++++ b/lib/dynamic-action-provider.d.mts
+@@ -1,4 +1,4 @@
+-import * as z from 'zod';
++import * as z from 'zod/v3';
+ import { ab as ActionType, A as Action, c as ActionMetadata, d as ActionMetadataSchema, ac as ActionMetadataRecord, ad as Registry } from './action-CHkuOozU.mjs';
+ import 'json-schema';
+ import './context.mjs';
+diff --git a/lib/dynamic-action-provider.d.ts b/lib/dynamic-action-provider.d.ts
+index 33f12e64279e286c3f3bcd7758e48b9f0de10b3d..d11f2f6cc2ca4c0a82be8853322a92669fa63a61 100644
+--- a/lib/dynamic-action-provider.d.ts
++++ b/lib/dynamic-action-provider.d.ts
+@@ -1,4 +1,4 @@
+-import * as z from 'zod';
++import * as z from 'zod/v3';
+ import { ab as ActionType, A as Action, c as ActionMetadata, d as ActionMetadataSchema, ac as ActionMetadataRecord, ad as Registry } from './action-2eSGxHx0.js';
+ import 'json-schema';
+ import './context.js';
+diff --git a/lib/dynamic-action-provider.js b/lib/dynamic-action-provider.js
+index a4230ef5ca8ce648ef04b6d5f994c07008939f23..ef78137fb1b75460ed4bf2d19d519cad804351c9 100644
+--- a/lib/dynamic-action-provider.js
++++ b/lib/dynamic-action-provider.js
+@@ -32,7 +32,7 @@ __export(dynamic_action_provider_exports, {
+   isDynamicActionProvider: () => isDynamicActionProvider
+ });
+ module.exports = __toCommonJS(dynamic_action_provider_exports);
+-var z = __toESM(require("zod"));
++var z = __toESM(require("zod/v3"));
+ var import_action = require("./action.js");
+ var import_error = require("./error.js");
+ class SimpleCache {
+diff --git a/lib/dynamic-action-provider.mjs b/lib/dynamic-action-provider.mjs
+index 2a7cee60ddcece6234a9f4f5fdc08c520a6aaeef..08a2426aafb943fb11941633c7b3c04695f9cb1f 100644
+--- a/lib/dynamic-action-provider.mjs
++++ b/lib/dynamic-action-provider.mjs
+@@ -1,4 +1,4 @@
+-import * as z from "zod";
++import * as z from "zod/v3";
+ import {
+   ActionMetadataSchema,
+   defineAction
+diff --git a/lib/flow.d.mts b/lib/flow.d.mts
+index a55780e6eda50c5d42565d9b2415135811b8cecb..d4c4c01c824562d6c7473561a96b6fefe457fd98 100644
+--- a/lib/flow.d.mts
++++ b/lib/flow.d.mts
+@@ -1,4 +1,4 @@
+-import { z } from 'zod';
++import { z } from 'zod/v3';
+ import { A as Action, g as ActionRunOptions, b as ActionFnArg, ad as Registry } from './action-CHkuOozU.mjs';
+ import { JSONSchema7 } from 'json-schema';
+ import './context.mjs';
+diff --git a/lib/flow.d.ts b/lib/flow.d.ts
+index 1dcb531475dcb3c7e1e55295153623eea79be842..ebd5a829e5f5eda2b80d660249ac913caf0cf94c 100644
+--- a/lib/flow.d.ts
++++ b/lib/flow.d.ts
+@@ -1,4 +1,4 @@
+-import { z } from 'zod';
++import { z } from 'zod/v3';
+ import { A as Action, g as ActionRunOptions, b as ActionFnArg, ad as Registry } from './action-2eSGxHx0.js';
+ import { JSONSchema7 } from 'json-schema';
+ import './context.js';
+diff --git a/lib/index.d.mts b/lib/index.d.mts
+index 44f387cb4972ad4c5f1eca05b26f188d778085db..4014f98a169f606ccbefc024c1eb292ed70ae7e3 100644
+--- a/lib/index.d.mts
++++ b/lib/index.d.mts
+@@ -1,4 +1,4 @@
+-export { z } from 'zod';
++export { z } from 'zod/v3';
+ export { A as Action, a as ActionAsyncParams, b as ActionFnArg, c as ActionMetadata, d as ActionMetadataSchema, e as ActionParams, f as ActionResult, g as ActionRunOptions, h as ActionStreamInput, i as ActionStreamSubscriber, B as BackgroundAction, j as BackgroundActionFnArg, k as BackgroundActionParams, l as BackgroundActionRunOptions, m as BidiAction, n as BidiActionRunOptions, o as BidiStreamingResponse, E as ErrorResponseMetadata, G as GenkitError, H as HttpErrorWireFormat, I as InMemoryStreamManager, p as InitializedPlugin, J as JSONSchema, M as Middleware, q as MiddlewareWithOptions, O as Operation, r as OperationSchema, P as Plugin, s as PluginProvider, t as Provider, R as ResolvableAction, S as SimpleMiddleware, u as SpanFailureMarks, v as StreamManager, w as StreamNotFoundError, x as StreamingCallback, y as StreamingResponse, U as UnstableApiError, z as UserFacingError, C as action, D as actionWithMiddleware, F as annotateSchema, K as assertUnstable, L as backgroundAction, N as bidiAction, Q as defineAction, T as defineActionAsync, V as defineBackgroundAction, W as defineBidiAction, X as defineJsonSchema, Y as defineSchema, Z as getCallableJSON, _ as getErrorMessage, $ as getHttpStatus, a0 as getStreamingCallback, a1 as inheritSpanMarks, a2 as isAction, a3 as isBackgroundAction, a4 as isInRuntimeContext, a5 as registerBackgroundAction, a6 as runInActionRuntimeContext, a7 as runOutsideActionRuntimeContext, a8 as runWithStreamingCallback, a9 as sentinelNoopStreamingCallback, aa as toJsonSchema } from './action-CHkuOozU.mjs';
+ export { getAsyncContext } from './async-context.mjs';
+ export { GenkitRuntimeConfig, getGenkitRuntimeConfig, resetGenkitRuntimeConfig, setGenkitRuntimeConfig } from './config.mjs';
+diff --git a/lib/index.d.ts b/lib/index.d.ts
+index f4085d2f1a5ef6a68f6dcff0bc7efdb811a9271a..f0f4b07f852ab81b532cacab21ac96cadcd449a2 100644
+--- a/lib/index.d.ts
++++ b/lib/index.d.ts
+@@ -1,4 +1,4 @@
+-export { z } from 'zod';
++export { z } from 'zod/v3';
+ export { A as Action, a as ActionAsyncParams, b as ActionFnArg, c as ActionMetadata, d as ActionMetadataSchema, e as ActionParams, f as ActionResult, g as ActionRunOptions, h as ActionStreamInput, i as ActionStreamSubscriber, B as BackgroundAction, j as BackgroundActionFnArg, k as BackgroundActionParams, l as BackgroundActionRunOptions, m as BidiAction, n as BidiActionRunOptions, o as BidiStreamingResponse, E as ErrorResponseMetadata, G as GenkitError, H as HttpErrorWireFormat, I as InMemoryStreamManager, p as InitializedPlugin, J as JSONSchema, M as Middleware, q as MiddlewareWithOptions, O as Operation, r as OperationSchema, P as Plugin, s as PluginProvider, t as Provider, R as ResolvableAction, S as SimpleMiddleware, u as SpanFailureMarks, v as StreamManager, w as StreamNotFoundError, x as StreamingCallback, y as StreamingResponse, U as UnstableApiError, z as UserFacingError, C as action, D as actionWithMiddleware, F as annotateSchema, K as assertUnstable, L as backgroundAction, N as bidiAction, Q as defineAction, T as defineActionAsync, V as defineBackgroundAction, W as defineBidiAction, X as defineJsonSchema, Y as defineSchema, Z as getCallableJSON, _ as getErrorMessage, $ as getHttpStatus, a0 as getStreamingCallback, a1 as inheritSpanMarks, a2 as isAction, a3 as isBackgroundAction, a4 as isInRuntimeContext, a5 as registerBackgroundAction, a6 as runInActionRuntimeContext, a7 as runOutsideActionRuntimeContext, a8 as runWithStreamingCallback, a9 as sentinelNoopStreamingCallback, aa as toJsonSchema } from './action-2eSGxHx0.js';
+ export { getAsyncContext } from './async-context.js';
+ export { GenkitRuntimeConfig, getGenkitRuntimeConfig, resetGenkitRuntimeConfig, setGenkitRuntimeConfig } from './config.js';
+diff --git a/lib/index.js b/lib/index.js
+index e7fe6a6f9380099a472e551099bcf03ebff363c3..ec95b44b258f68d003864a2f8abdc2dcb9b3cf3e 100644
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -58,7 +58,7 @@ __export(index_exports, {
+ });
+ module.exports = __toCommonJS(index_exports);
+ var import_version = require("./__codegen/version.js");
+-var import_zod = require("zod");
++var import_zod = require("zod/v3");
+ __reExport(index_exports, require("./action.js"), module.exports);
+ var import_async_context = require("./async-context.js");
+ var import_background_action = require("./background-action.js");
+diff --git a/lib/index.mjs b/lib/index.mjs
+index d0289210a966170afb03e2c9b5d7c1cf26e66b6f..21eb6f640d5c8e7bad3fdbfdcd83d8fe9bc9bdc9 100644
+--- a/lib/index.mjs
++++ b/lib/index.mjs
+@@ -2,7 +2,7 @@ import { version } from "./__codegen/version.mjs";
+ const GENKIT_VERSION = version;
+ const GENKIT_CLIENT_HEADER = `genkit-node/${GENKIT_VERSION} gl-node/${process.versions.node}`;
+ const GENKIT_REFLECTION_API_SPEC_VERSION = 1;
+-import { z } from "zod";
++import { z } from "zod/v3";
+ export * from "./action.mjs";
+ import { getAsyncContext } from "./async-context.mjs";
+ import {
+diff --git a/lib/reflection-types.d.mts b/lib/reflection-types.d.mts
+index 561c9ff615dcee40871f2e009021039deb5386dc..435f061eeb4aafbd4dc11f0b617f1a9d1690500f 100644
+--- a/lib/reflection-types.d.mts
++++ b/lib/reflection-types.d.mts
+@@ -1,4 +1,4 @@
+-import { z } from 'zod';
++import { z } from 'zod/v3';
+ 
+ /**
+  * Copyright 2024 Google LLC
+diff --git a/lib/reflection-types.d.ts b/lib/reflection-types.d.ts
+index 561c9ff615dcee40871f2e009021039deb5386dc..435f061eeb4aafbd4dc11f0b617f1a9d1690500f 100644
+--- a/lib/reflection-types.d.ts
++++ b/lib/reflection-types.d.ts
+@@ -1,4 +1,4 @@
+-import { z } from 'zod';
++import { z } from 'zod/v3';
+ 
+ /**
+  * Copyright 2024 Google LLC
+diff --git a/lib/reflection-types.js b/lib/reflection-types.js
+index cbcc860573825f577214c54d9e7b0ea71c3b9226..4a295da642fefd722ac2a67b75687444b98357a3 100644
+--- a/lib/reflection-types.js
++++ b/lib/reflection-types.js
+@@ -32,7 +32,7 @@ __export(reflection_types_exports, {
+   ReflectionStreamChunkParamsSchema: () => ReflectionStreamChunkParamsSchema
+ });
+ module.exports = __toCommonJS(reflection_types_exports);
+-var import_zod = require("zod");
++var import_zod = require("zod/v3");
+ var import_action = require("./action.js");
+ const ReflectionRegisterParamsSchema = import_zod.z.object({
+   id: import_zod.z.string(),
+diff --git a/lib/reflection-types.mjs b/lib/reflection-types.mjs
+index 00fa368d96687caf0726308a41e29732e362fe8d..d7713931fb3e39021f3b192895990f29cfc53e2f 100644
+--- a/lib/reflection-types.mjs
++++ b/lib/reflection-types.mjs
+@@ -1,4 +1,4 @@
+-import { z } from "zod";
++import { z } from "zod/v3";
+ import { ActionMetadataSchema } from "./action.mjs";
+ const ReflectionRegisterParamsSchema = z.object({
+   id: z.string(),
+diff --git a/lib/reflection.d.mts b/lib/reflection.d.mts
+index 6216195fb6f45c0ff52a4537c3a277d9d6bb88a6..6df4bcccc3f4de823f5e2062c915680970d77c76 100644
+--- a/lib/reflection.d.mts
++++ b/lib/reflection.d.mts
+@@ -1,4 +1,4 @@
+-import * as z from 'zod';
++import * as z from 'zod/v3';
+ import { ad as Registry } from './action-CHkuOozU.mjs';
+ import 'json-schema';
+ import './context.mjs';
+diff --git a/lib/reflection.d.ts b/lib/reflection.d.ts
+index 9f071eee4cb2e962bc695c8c9a0ac58d80e5ff66..ccedef4f2956f34b9f5a49b7cf8e5b6ebe9b27e7 100644
+--- a/lib/reflection.d.ts
++++ b/lib/reflection.d.ts
+@@ -1,4 +1,4 @@
+-import * as z from 'zod';
++import * as z from 'zod/v3';
+ import { ad as Registry } from './action-2eSGxHx0.js';
+ import 'json-schema';
+ import './context.js';
+diff --git a/lib/reflection.js b/lib/reflection.js
+index 8023396065dba65e9b7103b3edc183a680bd589f..faeaba44a8cda6d38b9af927f7c369d64195d007 100644
+--- a/lib/reflection.js
++++ b/lib/reflection.js
+@@ -36,7 +36,7 @@ var import_express = __toESM(require("express"));
+ var import_promises = __toESM(require("fs/promises"));
+ var import_get_port = __toESM(require("get-port"));
+ var import_path = __toESM(require("path"));
+-var z = __toESM(require("zod"));
++var z = __toESM(require("zod/v3"));
+ var import_action = require("./action.js");
+ var import_config = require("./config.js");
+ var import_index = require("./index.js");
+diff --git a/lib/reflection.mjs b/lib/reflection.mjs
+index edce695dd03e230901c7e1d9fa1f59c0c13f8d4f..c2d62458c5e9a7cb72e15548cf44235fbc42d52c 100644
+--- a/lib/reflection.mjs
++++ b/lib/reflection.mjs
+@@ -2,7 +2,7 @@ import express from "express";
+ import fs from "fs/promises";
+ import getPort, { makeRange } from "get-port";
+ import path from "path";
+-import * as z from "zod";
++import * as z from "zod/v3";
+ import { StatusCodes, statusNameToCode } from "./action.mjs";
+ import { getGenkitRuntimeConfig } from "./config.mjs";
+ import { GENKIT_REFLECTION_API_SPEC_VERSION, GENKIT_VERSION } from "./index.mjs";
+diff --git a/lib/schema.d.mts b/lib/schema.d.mts
+index 84eda5cc166c59da0cd15038104e565b2fe9a799..2dc9d2cc72fca4eb6eec68c72910869fa05d1916 100644
+--- a/lib/schema.d.mts
++++ b/lib/schema.d.mts
+@@ -1,5 +1,5 @@
+ import 'ajv';
+-export { z } from 'zod';
++export { z } from 'zod/v3';
+ export { J as JSONSchema, ah as ProvidedSchema, ai as ValidationError, aj as ValidationErrorDetail, ak as ValidationResponse, F as annotateSchema, X as defineJsonSchema, Y as defineSchema, al as parseSchema, aa as toJsonSchema, am as validateSchema } from './action-CHkuOozU.mjs';
+ import 'json-schema';
+ import './context.mjs';
+diff --git a/lib/schema.d.ts b/lib/schema.d.ts
+index f137af9c4ce193789c6740b1b1b7a24f4266704e..4ca6df69906c2326fc7ceb7a7a4dc665323f4f84 100644
+--- a/lib/schema.d.ts
++++ b/lib/schema.d.ts
+@@ -1,5 +1,5 @@
+ import 'ajv';
+-export { z } from 'zod';
++export { z } from 'zod/v3';
+ export { J as JSONSchema, ah as ProvidedSchema, ai as ValidationError, aj as ValidationErrorDetail, ak as ValidationResponse, F as annotateSchema, X as defineJsonSchema, Y as defineSchema, al as parseSchema, aa as toJsonSchema, am as validateSchema } from './action-2eSGxHx0.js';
+ import 'json-schema';
+ import './context.js';
+diff --git a/lib/schema.js b/lib/schema.js
+index dd4b000c5c7b8012d92fd166d55e3df44c19a1b8..a3bb4ead8abe8cc05d7d9a72a117183ce07ce99c 100644
+--- a/lib/schema.js
++++ b/lib/schema.js
+@@ -41,7 +41,7 @@ module.exports = __toCommonJS(schema_exports);
+ var import_json_schema = require("@cfworker/json-schema");
+ var import_ajv = __toESM(require("ajv"));
+ var import_ajv_formats = __toESM(require("ajv-formats"));
+-var import_zod = require("zod");
++var import_zod = require("zod/v3");
+ var import_zod_to_json_schema = __toESM(require("zod-to-json-schema"));
+ var import_config = require("./config.js");
+ var import_error = require("./error.js");
+diff --git a/lib/schema.mjs b/lib/schema.mjs
+index 05f566286f98f2a34a2ad1d12770136443134c5a..b4d99d7c9e3edddf7236a3b005c59e2768679b6e 100644
+--- a/lib/schema.mjs
++++ b/lib/schema.mjs
+@@ -1,7 +1,7 @@
+ import { Validator } from "@cfworker/json-schema";
+ import Ajv from "ajv";
+ import addFormats from "ajv-formats";
+-import { z } from "zod";
++import { z } from "zod/v3";
+ import zodToJsonSchema from "zod-to-json-schema";
+ import { getGenkitRuntimeConfig } from "./config.mjs";
+ import { GenkitError } from "./error.mjs";
+diff --git a/lib/statusTypes.d.mts b/lib/statusTypes.d.mts
+index b313e7f2be74efdd76228c4e959e7bf1e899c5ec..f6792d0e85716f5944f50309f43054b6695944bf 100644
+--- a/lib/statusTypes.d.mts
++++ b/lib/statusTypes.d.mts
+@@ -1,4 +1,4 @@
+-import * as z from 'zod';
++import * as z from 'zod/v3';
+ 
+ /**
+  * Copyright 2024 Google LLC
+diff --git a/lib/statusTypes.d.ts b/lib/statusTypes.d.ts
+index b313e7f2be74efdd76228c4e959e7bf1e899c5ec..f6792d0e85716f5944f50309f43054b6695944bf 100644
+--- a/lib/statusTypes.d.ts
++++ b/lib/statusTypes.d.ts
+@@ -1,4 +1,4 @@
+-import * as z from 'zod';
++import * as z from 'zod/v3';
+ 
+ /**
+  * Copyright 2024 Google LLC
+diff --git a/lib/statusTypes.js b/lib/statusTypes.js
+index 4eec3b47992c2198c81bdc6d35b671f9e9b6f31c..b37458e4a0cf510c552e2378188e8c63269f5e7f 100644
+--- a/lib/statusTypes.js
++++ b/lib/statusTypes.js
+@@ -35,7 +35,7 @@ __export(statusTypes_exports, {
+   statusNameToCode: () => statusNameToCode
+ });
+ module.exports = __toCommonJS(statusTypes_exports);
+-var z = __toESM(require("zod"));
++var z = __toESM(require("zod/v3"));
+ var StatusCodes = /* @__PURE__ */ ((StatusCodes2) => {
+   StatusCodes2[StatusCodes2["OK"] = 0] = "OK";
+   StatusCodes2[StatusCodes2["CANCELLED"] = 1] = "CANCELLED";
+diff --git a/lib/statusTypes.mjs b/lib/statusTypes.mjs
+index c244bb2684139bdacb39d0db5e2759da522bc4ff..f3656f83c9c9e74b8082b2a92b005297273138f6 100644
+--- a/lib/statusTypes.mjs
++++ b/lib/statusTypes.mjs
+@@ -1,4 +1,4 @@
+-import * as z from "zod";
++import * as z from "zod/v3";
+ var StatusCodes = /* @__PURE__ */ ((StatusCodes2) => {
+   StatusCodes2[StatusCodes2["OK"] = 0] = "OK";
+   StatusCodes2[StatusCodes2["CANCELLED"] = 1] = "CANCELLED";
+diff --git a/lib/tracing/types.d.mts b/lib/tracing/types.d.mts
+index 912317295575a1a4dae47385adffcb5d76b08cff..38f374f6614226d6ff9d224ee5305d6bce7601be 100644
+--- a/lib/tracing/types.d.mts
++++ b/lib/tracing/types.d.mts
+@@ -1,4 +1,4 @@
+-import { z } from 'zod';
++import { z } from 'zod/v3';
+ 
+ /**
+  * Copyright 2024 Google LLC
+diff --git a/lib/tracing/types.d.ts b/lib/tracing/types.d.ts
+index 912317295575a1a4dae47385adffcb5d76b08cff..38f374f6614226d6ff9d224ee5305d6bce7601be 100644
+--- a/lib/tracing/types.d.ts
++++ b/lib/tracing/types.d.ts
+@@ -1,4 +1,4 @@
+-import { z } from 'zod';
++import { z } from 'zod/v3';
+ 
+ /**
+  * Copyright 2024 Google LLC
+diff --git a/lib/tracing/types.js b/lib/tracing/types.js
+index d9ff0cd5b47b0d546bd5cef96c2503de9db327ac..592b04088955024ad397d7af8a9555b872e7083d 100644
+--- a/lib/tracing/types.js
++++ b/lib/tracing/types.js
+@@ -30,7 +30,7 @@ __export(types_exports, {
+   TraceMetadataSchema: () => TraceMetadataSchema
+ });
+ module.exports = __toCommonJS(types_exports);
+-var import_zod = require("zod");
++var import_zod = require("zod/v3");
+ const PathMetadataSchema = import_zod.z.object({
+   path: import_zod.z.string(),
+   status: import_zod.z.string(),
+diff --git a/lib/tracing/types.mjs b/lib/tracing/types.mjs
+index f30c5322da9af567f53e1ff8423ffee0159cefb6..545d21fce6f7f9b2f464390cfeb185d4b6f6e590 100644
+--- a/lib/tracing/types.mjs
++++ b/lib/tracing/types.mjs
+@@ -1,4 +1,4 @@
+-import { z } from "zod";
++import { z } from "zod/v3";
+ const PathMetadataSchema = z.object({
+   path: z.string(),
+   status: z.string(),
